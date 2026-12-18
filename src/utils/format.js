@@ -22,3 +22,18 @@ export function formatDuration(ms) {
   if (ms == null) return ''
   return ms < 1000 ? `${ms} ms` : `${(ms / 1000).toFixed(1)} s`
 }
+
+// Amounts come from the API as strings ("25.00", "-10.000000"); shown with 2 decimals.
+export function formatMoney(amount, { signed = false } = {}) {
+  const value = Number(amount ?? 0)
+  const text = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(Math.abs(value))
+  if (value < 0) return `−${text}`
+  return signed && value > 0 ? `+${text}` : text
+}
+
+export function formatDateTime(iso) {
+  if (!iso) return ''
+  return new Date(iso).toLocaleString('en-US', {
+    month: 'short', day: 'numeric', year: 'numeric', hour: '2-digit', minute: '2-digit',
+  })
+}

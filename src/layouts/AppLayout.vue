@@ -22,6 +22,7 @@ async function onLogout() {
       <nav>
         <RouterLink to="/chat">Chat</RouterLink>
         <RouterLink to="/usage">Usage</RouterLink>
+        <RouterLink to="/transactions">Transactions</RouterLink>
       </nav>
       <div class="right">
         <span v-if="usage" class="pill">{{ formatNumber(tokensLeft) }} tokens left</span>

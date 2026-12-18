@@ -25,6 +25,26 @@ export const ERROR_TYPES = {
     message: 'Your team does not have enough tokens left in its budget for this request.',
     icon: '🪙',
   },
+  ALREADY_REFUNDED: {
+    title: 'Already refunded',
+    message: 'This top-up has already been refunded.',
+    icon: '↩',
+  },
+  CANNOT_REFUND_REFUND: {
+    title: 'Cannot refund a refund',
+    message: 'Only top-ups can be refunded.',
+    icon: '↩',
+  },
+  INSUFFICIENT_BALANCE: {
+    title: 'Refund not possible',
+    message: 'Part of this top-up has already been spent, so it cannot be refunded.',
+    icon: '💸',
+  },
+  NOT_FOUND: {
+    title: 'Not found',
+    message: 'This item no longer exists.',
+    icon: '?',
+  },
   UNKNOWN: {
     title: 'Something went wrong',
     message: 'An unexpected error occurred. Please try again.',
@@ -34,7 +54,9 @@ export const ERROR_TYPES = {
 
 // Maps an HTTP status (and optional backend error code) to an ERROR_TYPES key.
 export function errorCodeFromResponse(status, code) {
-  if (code && ERROR_TYPES[code]) return code
+  // The backend sends lowercase codes, e.g. "already_refunded".
+  const key = code?.toUpperCase()
+  if (key && ERROR_TYPES[key]) return key
   if (status === 429) return 'RATE_LIMIT'
   if (status === 402) return 'INSUFFICIENT_TOKENS'
   if (status === 504 || status === 408) return 'TIMEOUT'
